@@ -526,11 +526,11 @@ void ftmsbike::forceResistance(resistance_t requestResistance) {
             requestResistance = max_resistance;
         }
 
-        if(SL010 || SPORT01 || TOPUTURE_TEB5 || FS_YK)
+        if(SL010 || SPORT01 || TOPUTURE_TEB5 || FS_YK || DKN_BKSE)
             Resistance = requestResistance;
         
         if(JFBK5_0 || DIRETO_XR || YPBM || FIT_BK || ZIPRO_RAVE || SPEEDRACEX || MRK_S28 || USDC_D700 || FS_YK || TUNTURI_E50_168 || VIFHTR ||
-           INCONDI_S150I || FS_SB_RCR || HS_5000L || DRUMFIT ||
+           INCONDI_S150I || DKN_BKSE || FS_SB_RCR || HS_5000L || DRUMFIT ||
            uses16BitResistanceForDevice(bluetoothDevice.name()) ||
            (settings.value(QZSettings::force_resistance_instead_inclination,
                            QZSettings::default_force_resistance_instead_inclination).toBool() &&
@@ -2401,6 +2401,12 @@ void ftmsbike::deviceDiscovered(const QBluetoothDeviceInfo &device) {
         } else if (bluetoothDevice.name().toUpper().startsWith("INCONDI S150I")) {
             qDebug() << QStringLiteral("inCondi S150i found - using resistance-level ERG emulation");
             INCONDI_S150I = true;
+            resistance_lvl_mode = true;
+            ergModeSupported = false;
+            max_resistance = 24;
+        } else if (bluetoothDevice.name().toUpper().startsWith("DKN-BKSE")) {
+            qDebug() << QStringLiteral("DKN-BKSE found - using resistance-level control");
+            DKN_BKSE = true;
             resistance_lvl_mode = true;
             ergModeSupported = false;
             max_resistance = 24;
